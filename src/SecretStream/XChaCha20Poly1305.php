@@ -26,13 +26,6 @@ use Throwable;
     use HasRequirements;
     use CryptoSodiumTrait;
 
-    /**
-     * @deprecated use {@see self::getHeaderSize()}
-     *
-     * @todo remove it
-     */
-    public const HEADER_BYTES = SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES;
-
     public function __construct()
     {
         self::checkRequirements(

@@ -11,13 +11,6 @@ use PetrKnap\HasRequirements\HasRequirements;
 {
     use HasRequirements;
 
-    /**
-     * @deprecated
-     *
-     * @todo remove it
-     */
-    public const HEADER_BYTES = SODIUM_CRYPTO_AEAD_AES256GCM_NPUBBYTES;
-
     public function __construct()
     {
         self::checkRequirements(

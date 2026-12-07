@@ -16,7 +16,7 @@ trait CryptoSodiumTrait
 {
     /**
      * @param callable(string, string): string $encrypt message with nonce
-     * @param int<1, max> $nonceBytes
+     * @param int<0, max> $nonceBytes
      *
      * @throws Exception\CouldNotEncryptData
      */
@@ -27,7 +27,7 @@ trait CryptoSodiumTrait
         int $nonceBytes,
     ): CiphertextWithNonce {
         try {
-            $nonce ??= random_bytes($nonceBytes);
+            $nonce ??= $nonceBytes === 0 ? '' : random_bytes($nonceBytes);
             $ciphertext = $encrypt($message, $nonce);
             return new CiphertextWithNonce(
                 ciphertext: $ciphertext,
@@ -42,7 +42,7 @@ trait CryptoSodiumTrait
 
     /**
      * @param callable(string, string): string $decrypt ciphertext with nonce
-     * @param int<1, max> $nonceBytes
+     * @param int<0, max> $nonceBytes
      *
      * @throws Exception\CouldNotDecryptData
      */

@@ -30,7 +30,7 @@ abstract class CryptoSodiumTestCase extends TestCase
 
     public function testEncrypts(): void
     {
-        if (!method_exists($this->instance, $this->encryptMethodName)) {
+        if (!method_exists($this->instance, $this->encryptMethodName) || $this->encryptArgsSet === []) {
             self::markTestSkipped();
         }
 

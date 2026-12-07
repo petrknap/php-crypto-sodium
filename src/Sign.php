@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace PetrKnap\CryptoSodium;
 
-use PetrKnap\Binary\Binary;
-use PetrKnap\Optional\OptionalString;
-use PetrKnap\Shorts\HasRequirements;
+use PetrKnap\HasRequirements\HasRequirements;
+use PetrKnap\Optional\Optional;
 use SensitiveParameter;
 use Throwable;
 
@@ -124,7 +123,7 @@ use Throwable;
         string &$publicKey,
     ): string {
         try {
-            return OptionalString::ofFalsable(
+            return Optional::ofFalsable(
                 sodium_crypto_sign_open($signedMessage, $publicKey),
             )->orElseThrow(
                 static fn() => new Exception\CouldNotVerifyData('sodium_crypto_sign_open', $signedMessage),

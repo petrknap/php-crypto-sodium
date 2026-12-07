@@ -8,7 +8,10 @@ use PetrKnap\Shorts\Exception\CouldNotProcessData;
 
 /**
  * @extends CouldNotProcessData<string>
+ *
+ * @todo do not extend {@see CouldNotProcessData} and move shorts into dev-reqs
  */
 final class CouldNotDecryptData extends CouldNotProcessData implements CryptoSodiumException
 {
+    use DataWrapper;
 }

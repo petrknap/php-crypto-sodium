@@ -52,7 +52,8 @@
     "ext-mbstring": "*",
     "ext-sodium": "*",
     "petrknap/binary": "^4.1|^5.0",
-    "petrknap/optional": "^3.1",
+    "petrknap/has-requirements": "^1.0",
+    "petrknap/optional": "^4.0",
     "petrknap/shorts": "^2.1|^3.0"
   },
   "require-dev": {

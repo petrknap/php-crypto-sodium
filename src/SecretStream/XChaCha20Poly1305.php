@@ -15,8 +15,8 @@ use PetrKnap\CryptoSodium\MessageWithTag;
 use PetrKnap\CryptoSodium\PullStream;
 use PetrKnap\CryptoSodium\PushStream;
 use PetrKnap\CryptoSodium\Stream;
-use PetrKnap\Optional\OptionalArray;
-use PetrKnap\Shorts\HasRequirements;
+use PetrKnap\HasRequirements\HasRequirements;
+use PetrKnap\Optional\Optional;
 use SensitiveParameter;
 use Throwable;
 
@@ -155,7 +155,9 @@ use Throwable;
              * @var string $message
              * @var int $tag
              */
-            [$message, $tag] = OptionalArray::ofFalsable(sodium_crypto_secretstream_xchacha20poly1305_pull($stream->state, $ciphertext, $additionalData ?? ''))->orElseThrow(
+            [$message, $tag] = Optional::ofFalsable(
+                sodium_crypto_secretstream_xchacha20poly1305_pull($stream->state, $ciphertext, $additionalData ?? ''),
+            )->orElseThrow(
                 static fn () => new Exception\CouldNotDecryptData('sodium_crypto_secretstream_xchacha20poly1305_pull', $ciphertext),
             );
             $this->updateStream($stream, $tag);

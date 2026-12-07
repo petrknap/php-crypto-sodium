@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace PetrKnap\CryptoSodium;
 
-use PetrKnap\Optional\OptionalString;
-use PetrKnap\Shorts\HasRequirements;
+use PetrKnap\HasRequirements\HasRequirements;
+use PetrKnap\Optional\Optional;
 use SensitiveParameter;
 
 /* final */class SecretBox implements KeyGenerator, DataEraser
@@ -63,7 +63,9 @@ use SensitiveParameter;
         string|null $nonce = null,
     ): string {
         return $this->wrapDecryption(static function (string $ciphertext, string $nonce) use (&$key): string {
-            return OptionalString::ofFalsable(sodium_crypto_secretbox_open($ciphertext, $nonce, $key))->orElseThrow(
+            return Optional::ofFalsable(
+                sodium_crypto_secretbox_open($ciphertext, $nonce, $key),
+            )->orElseThrow(
                 static fn () => new Exception\CouldNotDecryptData('sodium_crypto_secretbox_open', $ciphertext),
             );
         }, $ciphertext, $nonce, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);

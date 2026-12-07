@@ -9,9 +9,9 @@ use PetrKnap\CryptoSodium\CryptoSodiumTrait;
 use PetrKnap\CryptoSodium\DataEraser;
 use PetrKnap\CryptoSodium\Exception;
 use PetrKnap\CryptoSodium\KeyGenerator;
-use PetrKnap\Optional\OptionalString;
-use PetrKnap\Shorts\Exception\MissingRequirement;
-use PetrKnap\Shorts\HasRequirements;
+use PetrKnap\HasRequirements\Exception\MissingRequirement;
+use PetrKnap\HasRequirements\HasRequirements;
+use PetrKnap\Optional\Optional;
 use SensitiveParameter;
 
 /* final */class Aes256Gcm implements KeyGenerator, DataEraser
@@ -76,7 +76,9 @@ use SensitiveParameter;
         string|null $additionalData = null,
     ): string {
         return $this->wrapDecryption(static function (string $ciphertext, string $nonce) use (&$key, $additionalData): string {
-            return OptionalString::ofFalsable(sodium_crypto_aead_aes256gcm_decrypt($ciphertext, $additionalData ?? '', $nonce, $key))->orElseThrow(
+            return Optional::ofFalsable(
+                sodium_crypto_aead_aes256gcm_decrypt($ciphertext, $additionalData ?? '', $nonce, $key),
+            )->orElseThrow(
                 static fn () => new Exception\CouldNotDecryptData('sodium_crypto_aead_aes256gcm_decrypt', $ciphertext),
             );
         }, $ciphertext, $nonce, SODIUM_CRYPTO_AEAD_AES256GCM_NPUBBYTES);

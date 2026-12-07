@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace PetrKnap\CryptoSodium;
 
-use PetrKnap\Optional\OptionalString;
-use PetrKnap\Shorts\HasRequirements;
+use PetrKnap\HasRequirements\HasRequirements;
+use PetrKnap\Optional\Optional;
 use SensitiveParameter;
 use Throwable;
 
@@ -107,7 +107,9 @@ use Throwable;
         string|null $nonce = null,
     ): string {
         return $this->wrapDecryption(static function (string $ciphertext, string $nonce) use (&$decryptionKeyPair): string {
-            return OptionalString::ofFalsable(sodium_crypto_box_open($ciphertext, $nonce, $decryptionKeyPair))->orElseThrow(
+            return Optional::ofFalsable(
+                sodium_crypto_box_open($ciphertext, $nonce, $decryptionKeyPair),
+            )->orElseThrow(
                 static fn () => new Exception\CouldNotDecryptData('sodium_crypto_box_open', $ciphertext),
             );
         }, $ciphertext, $nonce, SODIUM_CRYPTO_BOX_NONCEBYTES);

@@ -32,6 +32,7 @@ final class CryptoSodiumInterfaceTest extends TestCase
             Aead\Aes256Gcm::class => [Aead\Aes256Gcm::class],
             Aead\ChaCha20Poly1305::class => [Aead\ChaCha20Poly1305::class],
             Box::class => [Box::class],
+            Box\Seal::class => [Box\Seal::class],
             SecretBox::class => [SecretBox::class],
             SecretStream\XChaCha20Poly1305::class => [SecretStream\XChaCha20Poly1305::class],
             Sign::class => [Sign::class],

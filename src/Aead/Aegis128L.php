@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace PetrKnap\CryptoSodium\Aead;
 
-use PetrKnap\CryptoSodium\CiphertextWithNonce;
-use PetrKnap\CryptoSodium\CryptoSodiumTrait;
-use PetrKnap\CryptoSodium\DataEraser;
-use PetrKnap\CryptoSodium\Exception;
-use PetrKnap\CryptoSodium\KeyGenerator;
 use PetrKnap\HasRequirements\HasRequirements;
-use PetrKnap\Optional\Optional;
-use SensitiveParameter;
 
-/* final */class Aegis128L implements KeyGenerator, DataEraser
+/* final */class Aegis128L extends Base
 {
     use HasRequirements;
-    use CryptoSodiumTrait;
 
     public function __construct()
     {
@@ -30,42 +22,12 @@ use SensitiveParameter;
                 'SODIUM_CRYPTO_AEAD_AEGIS128L_NPUBBYTES',
             ],
         );
-    }
 
-    public function generateKey(): string
-    {
-        return sodium_crypto_aead_aegis128l_keygen();
-    }
-
-    /**
-     * @throws Exception\CouldNotEncryptData
-     */
-    public function encrypt(
-        string $message,
-        #[SensitiveParameter]
-        string &$key,
-        string|null $nonce = null,
-        string|null $additionalData = null,
-    ): CiphertextWithNonce {
-        return $this->wrapEncryption(static function (string $message, string $nonce) use (&$key, $additionalData): string {
-            return sodium_crypto_aead_aegis128l_encrypt($message, $additionalData ?? '', $nonce, $key);
-        }, $message, $nonce, constant('SODIUM_CRYPTO_AEAD_AEGIS128L_NPUBBYTES'));
-    }
-
-    /**
-     * @throws Exception\CouldNotDecryptData
-     */
-    public function decrypt(
-        CiphertextWithNonce|string $ciphertext,
-        #[SensitiveParameter]
-        string &$key,
-        string|null $nonce = null,
-        string|null $additionalData = null,
-    ): string {
-        return $this->wrapDecryption(static function (string $ciphertext, string $nonce) use (&$key, $additionalData): string {
-            return Optional::ofFalsable(sodium_crypto_aead_aegis128l_decrypt($ciphertext, $additionalData ?? '', $nonce, $key))->orElseThrow(
-                static fn () => new Exception\CouldNotDecryptData('sodium_crypto_aead_aegis128l_decrypt', $ciphertext),
-            );
-        }, $ciphertext, $nonce, constant('SODIUM_CRYPTO_AEAD_AEGIS128L_NPUBBYTES'));
+        parent::__construct(
+            keygen: 'sodium_crypto_aead_aegis128l_keygen',
+            encrypt: 'sodium_crypto_aead_aegis128l_encrypt',
+            decrypt: 'sodium_crypto_aead_aegis128l_decrypt',
+            nonceBytes: constant('SODIUM_CRYPTO_AEAD_AEGIS128L_NPUBBYTES'),
+        );
     }
 }

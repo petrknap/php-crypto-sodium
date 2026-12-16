@@ -44,8 +44,8 @@ interface CryptoSodiumInterface
     public function push(
         PushStream &$stream,
         MessageWithTag|string $message,
-        int|null $tag = null,
-    ): string; // @todo return Ciphertext
+        StreamTag|null $tag = null,
+    ): string;
 
     /**
      * @throws Exception\CouldNotDecryptData
